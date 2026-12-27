@@ -58,7 +58,8 @@ import fr.paris.lutece.portal.business.user.AdminUser;
 import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.mail.MailService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.html.HtmlTemplate;
 
 /**
@@ -69,6 +70,7 @@ import fr.paris.lutece.util.html.HtmlTemplate;
 @Named( "workflow-userassignment.taskUserAssignmentNotification" )
 public class TaskUserAssignmentNotification extends SimpleTask
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     // Message
     private static final String MESSAGE_TASK_TITLE 	= "module.workflow.userassignment.task_user_assignment_notification.title";
 
@@ -142,7 +144,7 @@ public class TaskUserAssignmentNotification extends SimpleTask
 		}
 		else 			
 		{
-			AppLogService.error( "User to notify not found", new Exception( ) );
+			LOGGER.error( "User to notify not found", new Exception( ) );
 		}
 	}
 	

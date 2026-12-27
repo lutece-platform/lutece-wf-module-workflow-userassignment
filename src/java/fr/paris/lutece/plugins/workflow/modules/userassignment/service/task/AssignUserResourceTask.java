@@ -50,12 +50,14 @@ import fr.paris.lutece.plugins.workflowcore.service.task.SimpleTask;
 import fr.paris.lutece.portal.business.user.AdminUser;
 import fr.paris.lutece.portal.business.user.AdminUserHome;
 import fr.paris.lutece.portal.service.i18n.I18nService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @Dependent
 @Named( "workflow-userassignment.assignUserResourceTask" )
 public class AssignUserResourceTask extends SimpleTask
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static final String MESSAGE_TASK_TITLE = "module.workflow.userassignment.task.user.assign.title";
 
@@ -87,7 +89,7 @@ public class AssignUserResourceTask extends SimpleTask
             AdminUser user = AdminUserHome.findByPrimaryKey( NumberUtils.toInt( strUnitSelectionId, -1 ) );
             if ( user == null )
             {
-                AppLogService.error( "No user to assign the resource {} of type {} to (user_selection_id={})", resourceHistory.getIdResource( ),
+                LOGGER.error( "No user to assign the resource {} of type {} to (user_selection_id={})", resourceHistory.getIdResource( ),
                         resourceHistory.getResourceType( ), strUnitSelectionId );
                 return;
             }

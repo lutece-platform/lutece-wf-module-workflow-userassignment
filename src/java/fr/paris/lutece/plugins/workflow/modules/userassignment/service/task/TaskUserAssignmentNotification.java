@@ -144,7 +144,7 @@ public class TaskUserAssignmentNotification extends SimpleTask
 		}
 		else 			
 		{
-			LOGGER.error( "User to notify not found", new Exception( ) );
+			LOGGER.warn( "No active user to notify for the resource {} of type {}", resourceHistory.getIdResource( ), resourceHistory.getResourceType( ) );
 		}
 	}
 	

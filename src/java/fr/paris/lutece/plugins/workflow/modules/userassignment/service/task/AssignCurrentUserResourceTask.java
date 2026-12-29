@@ -33,6 +33,9 @@
  */
 package fr.paris.lutece.plugins.workflow.modules.userassignment.service.task;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.paris.lutece.plugins.workflow.modules.userassignment.business.information.UserTaskInformation;
 import fr.paris.lutece.plugins.workflow.modules.userassignment.business.information.UserTaskInformationHome;
 import fr.paris.lutece.plugins.workflowcore.business.resource.ResourceHistory;
@@ -51,6 +54,7 @@ import java.util.Locale;
 @Named( "workflow-userassignment.assignToCurrentUserResourceTask" )
 public class AssignCurrentUserResourceTask extends SimpleTask
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static final String MESSAGE_TASK_TITLE = "module.workflow.userassignment.task.currentuser.assign.title";
 
@@ -72,7 +76,13 @@ public class AssignCurrentUserResourceTask extends SimpleTask
 
         if ( resourceHistory != null )
         {
-            AdminUser user = AdminUserService.getAdminUser( request );
+            AdminUser user = ( request == null ) ? null : AdminUserService.getAdminUser( request );
+            if ( user == null )
+            {
+                // automatic action: there is no current user
+                LOGGER.warn( "Workflow task {}: no current user, the resource of the history {} is not assigned", getId( ), nIdResourceHistory );
+                return;
+            }
 
             _assignUserResourceTaskService.assignUserToResource( user, resourceHistory.getIdResource( ), resourceHistory.getResourceType( ) );
 

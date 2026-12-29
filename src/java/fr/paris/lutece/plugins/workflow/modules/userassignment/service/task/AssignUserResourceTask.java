@@ -89,8 +89,8 @@ public class AssignUserResourceTask extends SimpleTask
             AdminUser user = AdminUserHome.findByPrimaryKey( NumberUtils.toInt( strUnitSelectionId, -1 ) );
             if ( user == null )
             {
-                LOGGER.error( "No user to assign the resource {} of type {} to (user_selection_id={})", resourceHistory.getIdResource( ),
-                        resourceHistory.getResourceType( ), strUnitSelectionId );
+                LOGGER.warn( "Workflow task {}: no valid user chosen, the resource {} of type {} is not assigned", getId( ), resourceHistory.getIdResource( ),
+                        resourceHistory.getResourceType( ) );
                 return;
             }
 

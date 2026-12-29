@@ -21,6 +21,10 @@ This module contains workflow tasks for the plugin **plugin-userassignment** .
 
  **(Userassignment) Unassign a response automatically** 
 
+## Automatic actions
+
+An automatic action has no request and no current user. The task "Assign a response to the current user" then assigns nothing: a WARN gives the id of the task and of the history, and the action goes on.
+
 
 [Maven documentation and reports](https://dev.lutece.paris.fr/plugins/module-workflow-userassignment/)
 

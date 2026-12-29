@@ -31,6 +31,9 @@
                     <strong> (Userassignment) Unassign a response automatically </strong>
                 </p>
             </subsection>
+            <subsection name="Automatic actions">
+                <p>An automatic action has no request and no current user. The task "Assign a response to the current user" then assigns nothing: a WARN gives the id of the task and of the history, and the action goes on.</p>
+            </subsection>
         </section>
     </body>
 </document>
